@@ -1,0 +1,295 @@
+# SICEP V2
+## 02 – Arquitectura Técnica
+
+**MERCOMAT – Jefatura de Control de Stock**
+
+**Versión:** 0.1  
+**Estado:** Propuesta técnica inicial  
+**Fecha:** 10/12/2026
+
+---
+
+## 1. Objetivo
+
+Definir la arquitectura tecnológica sobre la cual se desarrollará SICEP V2, estableciendo criterios de seguridad, integridad de datos, disponibilidad, escalabilidad, mantenimiento y trazabilidad.
+
+La arquitectura deberá evitar las limitaciones y vulnerabilidades identificadas durante la auditoría de SICEP V1.
+
+## 2. Principios de arquitectura
+
+La nueva aplicación deberá cumplir los siguientes principios:
+
+- Arquitectura centralizada, con acceso para múltiples usuarios.
+- Base de datos compartida y persistente.
+- Separación entre interfaz, lógica de negocio y almacenamiento.
+- Validaciones de seguridad ejecutadas en el servidor.
+- Acceso mediante autenticación institucional.
+- Registro de operaciones relevantes.
+- Procesamiento de grandes volúmenes de información.
+- Copias de seguridad automáticas.
+- Posibilidad de mantenimiento y evolución sin comprometer los datos.
+
+## 3. Componentes tecnológicos
+
+### 3.1. Interfaz de usuario (Frontend)
+
+La aplicación deberá disponer de una interfaz web adaptable a computadoras y dispositivos móviles.
+
+Requisitos:
+
+- Diseño institucional MERCOMAT.
+- Menú lateral de navegación.
+- Tablero principal con indicadores.
+- Tablas de consulta y gestión.
+- Formularios de carga y edición.
+- Filtros y búsquedas.
+- Descarga y carga de archivos Excel.
+- Mensajes claros de validación y errores.
+- Navegación simple y consistente.
+
+La estética visual de SICEP V1 será utilizada como referencia, conservando su identidad institucional y mejorando la experiencia de uso.
+
+### 3.2. Servidor y lógica de negocio (Backend)
+
+El servidor será responsable de ejecutar las operaciones del sistema y aplicar las reglas de negocio.
+
+Deberá gestionar:
+
+- Autenticación y autorización.
+- Usuarios y perfiles.
+- Importaciones del ERP.
+- Creación y asignación de conteos.
+- Registro de resultados físicos.
+- Comparación de existencias.
+- Aprobaciones y rechazos.
+- Gestión de legajos.
+- Seguimiento de regularizaciones.
+- Registro de auditoría.
+- Generación de reportes.
+
+Las restricciones de acceso deberán validarse en el backend. Ocultar botones o secciones en la interfaz no será considerado un mecanismo suficiente de seguridad.
+
+### 3.3. Base de datos
+
+Se establece PostgreSQL como tecnología propuesta para la base de datos de SICEP V2.
+
+Requisitos obligatorios:
+
+- Servicio gestionado o infraestructura institucional confiable.
+- Persistencia de datos independiente del servidor de aplicación.
+- Acceso concurrente de múltiples usuarios.
+- Integridad referencial.
+- Transacciones seguras.
+- Índices para consultas de alto volumen.
+- Control de acceso.
+- Copias de seguridad automáticas.
+- Procedimientos de restauración comprobables.
+
+La base de datos deberá ser completamente nueva. No se importarán datos ni estructuras operativas de SICEP V1.
+
+La selección del proveedor de PostgreSQL queda pendiente de evaluación y aprobación.
+
+### 3.4. Almacenamiento de documentos
+
+Los comprobantes y archivos adjuntos de los legajos deberán almacenarse en un servicio persistente y privado.
+
+El sistema deberá:
+
+- Asociar cada archivo con su legajo correspondiente.
+- Registrar usuario y fecha de incorporación.
+- Restringir la descarga según permisos.
+- Conservar versiones cuando corresponda.
+- Validar el tipo y tamaño de los archivos.
+- Evitar que los documentos queden expuestos mediante enlaces públicos.
+
+Los archivos no deberán depender del almacenamiento temporal del servidor de aplicación.
+
+## 4. Autenticación y usuarios
+
+La autenticación deberá realizarse mediante las cuentas institucionales de Google autorizadas por MERCOMAT.
+
+Requisitos:
+
+- Validación de identidad en el servidor.
+- Restricción de acceso a usuarios autorizados.
+- Asociación de cada usuario con un perfil.
+- Administración de altas, bajas y permisos.
+- Cierre de sesiones y controles de seguridad.
+- Registro de accesos y operaciones relevantes.
+
+Los perfiles funcionales serán:
+
+- AUDITOR.
+- CONTADOR.
+- CONSULTA.
+
+La definición detallada de permisos se desarrollará en el documento específico de roles y permisos.
+
+## 5. Importación de información ERP
+
+La importación de información deberá ser robusta y permitir procesar el volumen completo del Maestro de Artículos.
+
+Requisitos:
+
+- Importación mediante archivos Excel compatibles.
+- Procesamiento por lotes.
+- Validación de encabezados y columnas.
+- Identificación de artículos por código.
+- Identificación de depósitos.
+- Importación de existencias por artículo y depósito.
+- Detección de registros duplicados.
+- Informe de errores de importación.
+- Resumen de registros procesados, aceptados y rechazados.
+- Conservación de la fecha y usuario responsable de cada importación.
+
+La aplicación no deberá establecer límites arbitrarios de registros que impidan importar el inventario completo.
+
+**Condición crítica:** si el archivo no contiene la información necesaria para identificar las existencias por depósito, la importación deberá advertirlo y rechazar o detener el proceso. Nunca deberá descartar silenciosamente los saldos.
+
+## 6. Ceguera permanente de los conteos
+
+La ceguera del contador constituye un requisito de seguridad e integridad del sistema.
+
+El perfil CONTADOR no podrá visualizar:
+
+- Existencias ERP.
+- Diferencias entre ERP y físico.
+- Costos de los artículos.
+- Resultados de otros contadores, salvo autorización expresa que no comprometa la ceguera.
+- Resultados de controles anteriores que permitan anticipar las cantidades esperadas.
+
+La restricción deberá mantenerse durante:
+
+- Ejecución del conteo.
+- Entrega del conteo.
+- Revisión por parte del AUDITOR.
+- Rechazo.
+- Recuento.
+- Reapertura y nueva asignación.
+
+La información ERP y los resultados comparativos solo estarán disponibles para los perfiles autorizados.
+
+## 7. Separación de etapas y operaciones
+
+El sistema deberá distinguir claramente:
+
+1. Creación del control.
+2. Asignación al contador.
+3. Ejecución del conteo.
+4. Entrega del resultado.
+5. Revisión del AUDITOR.
+6. Aprobación o rechazo.
+7. Análisis de diferencias.
+8. Autorización de regularización.
+9. Ejecución del ajuste en ERP.
+10. Cierre y archivo del legajo.
+
+La aprobación del conteo no deberá modificar automáticamente las existencias del ERP.
+
+Toda modificación de información crítica deberá quedar registrada y vinculada con su autorización correspondiente.
+
+## 8. Seguridad de la información
+
+Se deberán implementar los siguientes controles:
+
+- Comunicación cifrada mediante HTTPS.
+- Gestión segura de credenciales y secretos.
+- Protección de sesiones.
+- Validación de entradas.
+- Protección de endpoints.
+- Control de permisos en servidor.
+- Validación de archivos cargados.
+- Restricción de acceso a documentos.
+- Registro de eventos relevantes.
+- Protección contra modificaciones no autorizadas.
+
+No se deberán incorporar contraseñas, tokens, claves privadas ni credenciales dentro del código fuente o del repositorio.
+
+## 9. Persistencia y copias de seguridad
+
+La continuidad operativa de SICEP V2 dependerá de la conservación de sus datos.
+
+Se requiere:
+
+- Copias de seguridad automáticas de la base de datos.
+- Respaldo de los documentos adjuntos.
+- Política de retención de respaldos.
+- Procedimiento documentado de restauración.
+- Pruebas periódicas de recuperación.
+- Registro de resultados de las pruebas.
+
+Un respaldo no se considerará suficiente hasta que se haya comprobado que puede restaurarse correctamente.
+
+## 10. Rendimiento y escalabilidad
+
+La aplicación deberá soportar:
+
+- Miles de artículos.
+- Múltiples depósitos.
+- Importaciones masivas.
+- Múltiples usuarios simultáneos.
+- Conteos de gran volumen.
+- Consultas y reportes históricos.
+
+Las consultas deberán utilizar paginación cuando corresponda.
+
+No se deberán cargar todos los registros en memoria ni establecer límites fijos que provoquen pérdida de información en la visualización.
+
+La paginación deberá conservar filtros, ordenamientos y criterios de búsqueda.
+
+## 11. Control de versiones y repositorio
+
+El código fuente y la documentación deberán mantenerse en un repositorio privado e institucional de GitHub.
+
+Nombre del repositorio:
+
+`SICEP-V2`
+
+Requisitos:
+
+- Propiedad institucional de MERCOMAT.
+- Acceso restringido.
+- Control de versiones.
+- Registro de cambios.
+- Separación entre desarrollo y producción.
+- Protección de credenciales.
+- Documentación técnica actualizada.
+
+Los cambios relevantes deberán quedar identificados mediante commits y, cuando corresponda, versiones de la aplicación.
+
+## 12. Pruebas y calidad
+
+Antes de habilitar funcionalidades en producción deberán realizarse pruebas que contemplen:
+
+- Importación completa del Maestro de Artículos.
+- Importación de existencias por depósito.
+- Conteos físicos.
+- Ceguera del contador.
+- Recuentos.
+- Aprobaciones y rechazos.
+- Permisos de usuarios.
+- Concurrencia.
+- Integridad de datos.
+- Legajos y archivos adjuntos.
+- Restauración de respaldos.
+- Registro de auditoría.
+
+No se considerará terminada una funcionalidad únicamente porque se visualice correctamente en pantalla. También deberá verificarse su comportamiento en el servidor y en la base de datos.
+
+## 13. Decisiones técnicas pendientes
+
+Antes de iniciar el desarrollo deberán definirse y documentarse:
+
+- Proveedor de alojamiento de la aplicación.
+- Proveedor de PostgreSQL gestionado.
+- Servicio de almacenamiento de documentos.
+- Configuración de autenticación institucional.
+- Entornos de desarrollo, prueba y producción.
+- Política de respaldos y retención.
+- Procedimiento de publicación y actualización.
+
+Estas decisiones deberán evaluarse considerando seguridad, costos, mantenimiento, disponibilidad y dependencia de proveedores.
+
+---
+
+**Documento sujeto a revisión y aprobación de la Jefatura de Control de Stock.**
