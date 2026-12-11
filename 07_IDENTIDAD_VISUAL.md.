@@ -1,0 +1,258 @@
+# 07 — IDENTIDAD VISUAL
+
+**Proyecto:** SICEP V2  
+**Empresa:** MERCOMAT  
+**Versión:** 0.1  
+**Estado:** Documento de definición visual
+
+## 1. Objetivo
+
+Definir los lineamientos visuales y de experiencia de usuario de SICEP V2 para lograr una aplicación institucional, clara, ordenada y sencilla de utilizar.
+
+La interfaz debe transmitir control, trazabilidad, precisión y profesionalismo, manteniendo una identidad visual coherente con MERCOMAT.
+
+## 2. Referencia visual
+
+SICEP V2 deberá conservar y mejorar la línea visual de la primera versión de SICEP.
+
+Se tomarán como referencia los siguientes elementos:
+
+- Identidad institucional de MERCOMAT.
+- Logotipo de la empresa.
+- Paleta de colores bordó, blanco y gris.
+- Menú lateral de navegación.
+- Panel principal con tarjetas de indicadores.
+- Tablas de datos claras y ordenadas.
+- Iconografía sencilla y funcional.
+- Planillas de conteo con presentación institucional.
+
+La referencia visual no obliga a conservar errores de diseño o limitaciones de la versión anterior.
+
+## 3. Identidad institucional
+
+La aplicación deberá utilizar:
+
+- Logotipo oficial de MERCOMAT.
+- Nombre del sistema: SICEP.
+- Subtítulo: Sistema Integral de Control de Existencias y Procesos.
+- Identificación del usuario conectado.
+- Perfil de acceso del usuario.
+- Identidad visual uniforme en todos los módulos.
+
+No deberán incorporarse marcas, logotipos o referencias personales ajenas a la empresa.
+
+## 4. Paleta de colores
+
+La interfaz utilizará como base:
+
+- **Bordó:** color institucional principal, destinado a encabezados, elementos de navegación, acciones principales y detalles de identidad.
+- **Blanco:** fondo principal de trabajo y superficies de contenido.
+- **Gris claro:** separación de secciones, fondos secundarios y áreas de lectura.
+- **Gris oscuro:** textos, títulos y elementos de jerarquía secundaria.
+
+Los colores de estado deberán utilizarse de manera consistente:
+
+- Verde: aprobado, correcto o finalizado.
+- Amarillo: pendiente, advertencia o requiere atención.
+- Rojo: rechazado, diferencia crítica o error.
+- Azul: información o proceso en ejecución.
+
+Los colores de estado no deberán reemplazar las etiquetas textuales. Cada estado deberá poder identificarse también mediante su nombre.
+
+## 5. Estructura general de navegación
+
+La aplicación deberá contar con una estructura de navegación estable.
+
+### 5.1. Menú lateral
+
+El menú lateral permitirá acceder a los módulos habilitados según el perfil del usuario.
+
+Deberá presentar:
+
+- Logotipo o identificación de SICEP.
+- Nombre del sistema.
+- Accesos a los módulos.
+- Identificación del usuario.
+- Perfil asignado.
+- Opción para cerrar sesión.
+
+Los módulos no autorizados no deberán aparecer como accesos disponibles para el usuario.
+
+### 5.2. Área principal
+
+El área principal deberá mostrar el contenido del módulo seleccionado, manteniendo una estructura visual uniforme.
+
+Cada pantalla deberá incluir:
+
+- Título del módulo.
+- Descripción breve cuando corresponda.
+- Acciones principales.
+- Indicadores relevantes.
+- Tabla o contenido operativo.
+- Mensajes de estado y validación.
+
+## 6. Dashboard
+
+El dashboard deberá presentar información útil para la gestión de Control de Stock.
+
+Podrá incluir tarjetas de indicadores como:
+
+- Conteos planificados.
+- Conteos en ejecución.
+- Conteos entregados.
+- Conteos pendientes de revisión.
+- Conteos aprobados.
+- Conteos rechazados.
+- Diferencias detectadas.
+- Regularizaciones pendientes.
+- Ajustes ERP pendientes de ejecución.
+
+Los indicadores deberán surgir de información real almacenada en el sistema.
+
+No se deberán mostrar cifras ficticias, valores de ejemplo ni indicadores que no tengan una fuente de datos definida.
+
+El dashboard deberá permitir identificar rápidamente qué tareas requieren intervención del AUDITOR.
+
+## 7. Tablas y listados
+
+Las tablas deberán priorizar la lectura y el análisis de información.
+
+Deberán contemplar:
+
+- Encabezados claros.
+- Columnas correctamente identificadas.
+- Ordenamiento de datos.
+- Filtros.
+- Búsqueda.
+- Paginación.
+- Identificación visual de estados.
+- Acciones disponibles según permisos.
+
+Cuando exista un volumen elevado de registros, la aplicación deberá utilizar paginación y consultas eficientes.
+
+No se deberán cargar innecesariamente todos los registros en una única pantalla.
+
+## 8. Planillas de conteo
+
+La planilla de conteo constituye una de las herramientas operativas principales de SICEP.
+
+Deberá ser sencilla, rápida y funcional.
+
+Características:
+
+- Presentación institucional.
+- Identificación del depósito.
+- Identificación del conteo.
+- Identificación del contador responsable.
+- Fecha de ejecución.
+- Código de artículo.
+- Descripción.
+- Alias, cuando corresponda.
+- Familia.
+- Marca.
+- Campo para registrar cantidades físicas.
+- Campo para registrar roturas cuando corresponda.
+
+La planilla entregada al CONTADOR deberá respetar la ceguera operativa.
+
+No podrá mostrar:
+
+- Existencias ERP.
+- Diferencias.
+- Costos.
+- Valores económicos.
+- Resultados de otros conteos.
+- Información que permita inferir el saldo esperado.
+
+El CONTADOR deberá poder descargar la planilla, realizar el conteo y cargar el archivo completado en SICEP.
+
+La carga deberá validar estructura, identificación de artículos, depósito y cantidades antes de aceptar los resultados.
+
+## 9. Formularios y acciones
+
+Los formularios deberán ser simples y contener únicamente los campos necesarios para la operación.
+
+Las acciones principales deberán distinguirse claramente.
+
+Ejemplos:
+
+- Crear conteo.
+- Asignar responsable.
+- Descargar planilla.
+- Cargar conteo.
+- Entregar conteo.
+- Aprobar.
+- Rechazar.
+- Solicitar recuento.
+- Generar legajo.
+- Registrar regularización.
+- Registrar ejecución de ajuste ERP.
+
+Las acciones críticas deberán solicitar confirmación antes de ejecutarse.
+
+Los mensajes deberán informar claramente si una operación fue exitosa o si requiere corrección.
+
+## 10. Estados visuales
+
+Los estados deberán mantener una representación uniforme en toda la aplicación.
+
+Estados operativos previstos:
+
+- EJECUCIÓN.
+- ENTREGADO.
+- APROBADO.
+- RECHAZADO.
+
+Los estados de regularización y ajustes ERP deberán diferenciarse de los estados del conteo.
+
+La aprobación de un conteo no deberá confundirse visualmente con la ejecución de un ajuste en el ERP.
+
+## 11. Experiencia de usuario
+
+SICEP deberá priorizar la rapidez y simplicidad de uso.
+
+Criterios:
+
+- Reducir pasos innecesarios.
+- Evitar pantallas sobrecargadas.
+- Mantener botones y acciones en ubicaciones previsibles.
+- Utilizar nombres claros y consistentes.
+- Mostrar mensajes de error comprensibles.
+- Evitar duplicación de información.
+- Facilitar la carga y descarga de archivos.
+- Mantener una experiencia uniforme entre módulos.
+
+La aplicación deberá adaptarse a las resoluciones habituales de computadoras de escritorio y notebooks.
+
+La prioridad de diseño será el uso operativo desde computadoras.
+
+## 12. Accesibilidad y legibilidad
+
+Se deberá garantizar:
+
+- Tamaño de texto legible.
+- Contraste suficiente.
+- Identificación clara de botones.
+- Diferenciación entre información y acciones.
+- Uso de etiquetas textuales además de colores.
+- Navegación coherente.
+
+## 13. Consistencia visual
+
+Todos los módulos deberán compartir:
+
+- Tipografía.
+- Paleta de colores.
+- Estilo de botones.
+- Estilo de tablas.
+- Tarjetas.
+- Iconografía.
+- Encabezados.
+- Mensajes de confirmación.
+- Identificación de estados.
+
+No se deberán desarrollar módulos con estilos visuales independientes.
+
+## 14. Criterio de aceptación
+
+La identidad visual se consider
