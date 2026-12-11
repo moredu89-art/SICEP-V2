@@ -1,0 +1,165 @@
+# 10 — ESTADO Y SEGUIMIENTO DEL PROYECTO
+
+**Proyecto:** SICEP V2  
+**Empresa:** MERCOMAT  
+**Versión:** 0.1  
+**Fecha de referencia:** 10/12/2026  
+**Estado general:** Etapa de documentación y definición
+
+## 1. Objetivo
+
+Establecer el estado actual de SICEP V2 y mantener un registro ordenado de los avances, decisiones, pendientes y etapas de implementación.
+
+Este documento será la referencia para conocer en qué situación se encuentra el proyecto y evitar que se pierdan decisiones o se repitan tareas ya realizadas.
+
+Deberá actualizarse cada vez que se complete una etapa relevante o se modifique una decisión del proyecto.
+
+## 2. Definición general
+
+SICEP V2 será una aplicación institucional de MERCOMAT destinada exclusivamente a las funciones de Control de Stock.
+
+Su objetivo es centralizar y mejorar:
+
+- Importación de existencias ERP.
+- Administración del Maestro de Artículos.
+- Planificación de conteos.
+- Asignación de responsables.
+- Ejecución de conteos físicos.
+- Análisis de diferencias.
+- Aprobación y rechazo de resultados.
+- Gestión de recuentos.
+- Legajos y documentación.
+- Seguimiento de regularizaciones.
+- Seguimiento de ajustes ERP.
+- Reportes.
+- Bitácora y trazabilidad.
+- Administración de usuarios y permisos.
+
+No reemplazará al ERP ni incorporará funcionalidades comerciales o de punto de venta.
+
+## 3. Documentación desarrollada
+
+La documentación funcional inicial del proyecto contempla los siguientes archivos:
+
+| Archivo | Documento | Estado |
+|---|---|---|
+| 00 | Documento Maestro | Elaborado |
+| 01 | Objetivos y Alcance | Elaborado |
+| 02 | Arquitectura Técnica | Elaborado |
+| 03 | Módulos y Funcionalidades | Elaborado |
+| 04 | Roles y Permisos | Elaborado |
+| 05 | Circuitos Operativos | Elaborado |
+| 06 | Modelo de Datos | Elaborado |
+| 07 | Identidad Visual | Elaborado |
+| 08 | Seguridad y Auditoría | Elaborado |
+| 09 | Pruebas y Aceptación | Elaborado |
+| 10 | Estado del Proyecto | En elaboración |
+
+Los documentos deberán mantenerse versionados en el repositorio institucional.
+
+## 4. Decisiones confirmadas
+
+Hasta el momento se establecen las siguientes decisiones:
+
+1. Se desarrollará una nueva versión desde cero.
+2. La nueva aplicación se denominará SICEP V2.
+3. El repositorio oficial será institucional, privado y administrado por MERCOMAT.
+4. No se migrarán datos de la versión anterior.
+5. El sistema será exclusivo de Control de Stock.
+6. Se utilizarán tres perfiles: AUDITOR, CONTADOR y CONSULTA.
+7. El CONTADOR trabajará con ceguera operativa.
+8. La aprobación de un conteo no modificará automáticamente las existencias ERP.
+9. Los recuentos conservarán los resultados originales.
+10. Las operaciones críticas deberán contar con trazabilidad.
+11. Se conservará y mejorará la identidad visual de la primera versión.
+12. La documentación será desarrollada y aprobada antes de comenzar la implementación.
+
+## 5. Situación actual
+
+El proyecto se encuentra en la etapa de documentación y definición funcional.
+
+Se creó el repositorio institucional privado de GitHub denominado:
+
+**SICEP-V2**
+
+La documentación se organiza en la carpeta:
+
+**Docs/**
+
+Los documentos deberán considerarse la referencia funcional del desarrollo.
+
+Todavía no se considera iniciada la implementación definitiva de la aplicación.
+
+## 6. Decisiones técnicas pendientes
+
+Antes de comenzar a programar deberán definirse los siguientes puntos:
+
+### 6.1. Infraestructura
+
+- Proveedor de hosting de la aplicación.
+- Proveedor de base de datos PostgreSQL.
+- Servicio de almacenamiento privado de documentos.
+- Configuración de ambientes de desarrollo, pruebas y producción.
+- Dominio o dirección institucional de acceso.
+
+### 6.2. Autenticación y seguridad
+
+- Configuración definitiva de autenticación Google institucional.
+- Validación de cuentas autorizadas.
+- Administración de sesiones.
+- Gestión de secretos y credenciales.
+- Política de respaldos y recuperación.
+
+### 6.3. Información ERP
+
+- Formato oficial de exportación.
+- Estructura exacta de columnas.
+- Identificación de depósitos.
+- Identificación de familias.
+- Identificación de artículos.
+- Unidades de medida.
+- Tratamiento de artículos fraccionados.
+- Tratamiento de roturas.
+- Reglas de importación y actualización.
+
+### 6.4. Organización operativa
+
+- Listado oficial de depósitos y sucursales.
+- Identificación de responsables.
+- Reglas de asignación de conteos.
+- Frecuencia y planificación de inventarios.
+- Criterios de aprobación y recuento.
+- Circuito de regularización y ajustes ERP.
+
+### 6.5. Administración del sistema
+
+- Política de conservación de registros.
+- Política de conservación de documentos.
+- Frecuencia de respaldos.
+- Procedimiento de recuperación.
+- Responsables de mantenimiento técnico.
+
+## 7. Etapas previstas
+
+El desarrollo se organizará en las siguientes etapas:
+
+**Etapa 1 — Documentación y definición**
+
+- Completar documentos funcionales.
+- Registrar decisiones.
+- Validar circuitos operativos.
+- Definir arquitectura e infraestructura.
+
+**Etapa 2 — Preparación técnica**
+
+- Configurar repositorio.
+- Preparar proyecto de desarrollo.
+- Configurar base de datos.
+- Configurar autenticación.
+- Preparar almacenamiento de documentos.
+- Definir ambientes.
+
+**Etapa 3 — Desarrollo de estructura principal**
+
+- Inicio de sesión.
+- Per
