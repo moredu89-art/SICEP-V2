@@ -1,0 +1,481 @@
+# SICEP V2
+## 03 – Módulos y Funcionalidades
+
+**MERCOMAT – Jefatura de Control de Stock**
+
+**Versión:** 0.1  
+**Estado:** Especificación funcional inicial  
+**Fecha:** 10/12/2026
+
+---
+
+## 1. Objetivo del documento
+
+Definir los módulos que integrarán SICEP V2, sus funcionalidades, operaciones y relaciones dentro del circuito de Control de Stock.
+
+La aplicación deberá organizarse en módulos independientes, pero relacionados entre sí, para permitir una gestión integral de los controles de existencias.
+
+## 2. Estructura general del sistema
+
+El menú principal deberá contemplar los siguientes módulos:
+
+1. Dashboard.
+2. Maestro de Artículos.
+3. Inventario ERP.
+4. Planificación de Conteos.
+5. Ejecución de Conteos.
+6. Revisión y Diferencias.
+7. Regularizaciones y Ajustes.
+8. Legajos.
+9. Reportes.
+10. Usuarios y Permisos.
+11. Configuración.
+12. Bitácora de Auditoría.
+
+La disponibilidad de cada módulo dependerá del perfil del usuario.
+
+## 3. Módulo Dashboard
+
+### Objetivo
+Mostrar una visión general del estado de Control de Stock y facilitar el seguimiento de las actividades pendientes.
+
+### Información requerida
+
+- Cantidad total de artículos del maestro.
+- Cantidad de depósitos y ubicaciones habilitadas.
+- Conteos planificados.
+- Conteos en ejecución.
+- Conteos entregados.
+- Conteos aprobados.
+- Conteos rechazados.
+- Diferencias pendientes de análisis.
+- Legajos abiertos.
+- Regularizaciones pendientes.
+- Ajustes pendientes de ejecución en ERP.
+
+### Funcionalidades
+
+- Visualización de indicadores.
+- Filtros por período, depósito y estado.
+- Acceso directo a los registros relacionados.
+- Alertas de actividades pendientes.
+- Identificación de controles demorados.
+
+El Dashboard deberá mostrar información actualizada según los permisos del usuario.
+
+## 4. Módulo Maestro de Artículos
+
+### Objetivo
+Administrar la información general de los artículos provenientes del ERP.
+
+### Información mínima
+
+- Código de artículo.
+- Descripción.
+- Alias.
+- Familia.
+- Marca.
+- Unidad de medida, cuando esté disponible.
+- Estado del artículo.
+
+### Funcionalidades
+
+- Importar Maestro de Artículos desde Excel.
+- Consultar artículos.
+- Buscar por código o descripción.
+- Filtrar por familia y marca.
+- Identificar duplicados.
+- Detectar registros inválidos.
+- Actualizar información mediante nuevas importaciones autorizadas.
+- Consultar historial de importaciones.
+
+### Restricciones
+
+El perfil CONTADOR no podrá modificar el Maestro de Artículos ni acceder a información de existencias ERP.
+
+Las modificaciones deberán quedar registradas en la bitácora.
+
+## 5. Módulo Inventario ERP
+
+### Objetivo
+Administrar las existencias de referencia importadas desde el ERP.
+
+### Información requerida
+
+- Código de artículo.
+- Descripción.
+- Depósito.
+- Existencia ERP.
+- Fecha y hora de importación.
+- Identificador de importación.
+
+### Funcionalidades
+
+- Importar existencias por depósito.
+- Consultar existencias.
+- Buscar artículos.
+- Filtrar por depósito, familia y marca.
+- Consultar importaciones anteriores.
+- Identificar diferencias estructurales en los archivos.
+- Generar reportes de inventario.
+
+### Reglas críticas
+
+- La existencia ERP deberá conservarse como dato de referencia.
+- Una nueva importación no deberá sobrescribir información histórica de controles anteriores.
+- Los registros deberán permitir identificar a qué importación pertenecen.
+- Los saldos deberán estar asociados al depósito correspondiente.
+- Una importación incompleta o inconsistente deberá generar advertencias.
+- El sistema no deberá descartar saldos silenciosamente.
+
+El acceso a este módulo estará restringido a los perfiles autorizados.
+
+## 6. Módulo Planificación de Conteos
+
+### Objetivo
+Permitir que el AUDITOR organice y asigne los controles físicos.
+
+### Funcionalidades
+
+- Crear un nuevo control.
+- Seleccionar depósito.
+- Seleccionar familias.
+- Seleccionar artículos específicos.
+- Asignar uno o varios contadores.
+- Establecer fechas de ejecución.
+- Definir prioridades.
+- Consultar controles planificados.
+- Modificar asignaciones autorizadas.
+- Cancelar controles cuando corresponda.
+
+### Criterios de planificación
+
+La selección de artículos podrá considerar:
+
+- Valor económico.
+- Rotación.
+- Historial de diferencias.
+- Criticidad.
+- Riesgo operativo.
+- Tiempo transcurrido desde el último control.
+
+### Flexibilidad
+
+El AUDITOR deberá poder asignar conteos según su criterio, sin quedar limitado a una distribución fija por empleado, familia o depósito.
+
+## 7. Módulo Ejecución de Conteos
+
+### Objetivo
+Permitir que los CONTADORES registren las existencias físicas de los artículos asignados.
+
+### Funcionalidades
+
+- Visualizar conteos asignados.
+- Descargar planillas de conteo.
+- Registrar cantidades físicas.
+- Registrar mercadería sana.
+- Registrar mercadería rota.
+- Cargar resultados mediante archivos Excel.
+- Validar registros incompletos.
+- Informar errores de carga.
+- Entregar el conteo al AUDITOR.
+- Consultar el estado de sus tareas.
+
+### Estructura de conteo
+
+La planilla deberá contemplar, como mínimo:
+
+- Código de artículo.
+- Descripción.
+- Ubicación.
+- Cantidad física sana.
+- Cantidad física rota.
+- Observaciones.
+
+La estructura definitiva deberá permitir incorporar campos adicionales sin alterar el circuito general.
+
+### Reglas de ceguera
+
+El CONTADOR no podrá visualizar:
+
+- Existencia ERP.
+- Diferencias.
+- Costos.
+- Cantidades esperadas.
+- Resultados de otros contadores.
+
+La ceguera deberá mantenerse incluso después de entregar el conteo, durante rechazos, reaperturas y recuentos.
+
+El sistema no deberá incluir estos datos en archivos descargados, respuestas del servidor ni información accesible desde la interfaz del CONTADOR.
+
+## 8. Módulo Revisión y Diferencias
+
+### Objetivo
+Permitir que el AUDITOR analice los resultados físicos y los compare con las existencias ERP.
+
+### Funcionalidades
+
+- Consultar conteos entregados.
+- Comparar existencia ERP y existencia física.
+- Identificar faltantes.
+- Identificar sobrantes.
+- Identificar roturas.
+- Analizar diferencias.
+- Registrar observaciones.
+- Solicitar explicaciones y respaldos.
+- Solicitar recuentos.
+- Aprobar o rechazar resultados.
+- Consultar antecedentes del artículo.
+
+### Información de análisis
+
+- Código y descripción.
+- Depósito.
+- Existencia ERP.
+- Cantidad física sana.
+- Cantidad física rota.
+- Existencia física total.
+- Diferencia resultante.
+- Observaciones.
+- Antecedentes y respaldos.
+
+### Cálculo de existencia física
+
+La existencia física total se calculará mediante:
+
+**Existencia física total = Cantidad sana + Cantidad rota**
+
+La diferencia se calculará mediante:
+
+**Diferencia = Existencia física total - Existencia ERP**
+
+### Reglas
+
+La revisión y aprobación estarán a cargo del perfil AUDITOR.
+
+Un resultado aprobado no modificará automáticamente las existencias del ERP.
+
+El sistema deberá conservar los resultados originales y los recuentos posteriores, evitando que una nueva carga elimine la evidencia anterior.
+
+## 9. Módulo Regularizaciones y Ajustes
+
+### Objetivo
+Administrar el seguimiento de las diferencias que requieran una regularización de existencias.
+
+### Funcionalidades
+
+- Generar solicitudes de regularización.
+- Asociar la solicitud con el conteo y la diferencia.
+- Registrar motivo.
+- Incorporar documentación respaldatoria.
+- Registrar autorización.
+- Registrar responsable de ejecución.
+- Registrar fecha de ejecución.
+- Registrar referencia del movimiento o ajuste ERP.
+- Consultar estado de cada regularización.
+
+### Estados propuestos
+
+- PENDIENTE DE ANÁLISIS.
+- PENDIENTE DE RESPALDO.
+- PENDIENTE DE AUTORIZACIÓN.
+- AUTORIZADA.
+- PENDIENTE DE EJECUCIÓN ERP.
+- EJECUTADA.
+- RECHAZADA.
+- CERRADA.
+
+### Regla fundamental
+
+SICEP V2 deberá distinguir entre:
+
+1. Diferencia detectada.
+2. Diferencia analizada.
+3. Regularización autorizada.
+4. Ajuste ejecutado en ERP.
+5. Regularización cerrada.
+
+La aplicación no deberá modificar directamente las existencias del ERP en esta primera etapa.
+
+## 10. Módulo Legajos
+
+### Objetivo
+Centralizar la documentación y trazabilidad de las novedades detectadas por Control de Stock.
+
+### Tipos de legajos
+
+- Faltantes.
+- Sobrantes.
+- Roturas.
+- Pérdidas.
+- Diferencias documentales.
+- Movimientos pendientes.
+- Reservas vencidas o sin respaldo.
+- Otras novedades.
+
+### Funcionalidades
+
+- Crear legajo.
+- Asignar número identificador.
+- Asociar depósito.
+- Asociar artículo o artículos.
+- Vincular conteo y diferencia.
+- Registrar motivo.
+- Adjuntar documentación.
+- Registrar responsables.
+- Registrar observaciones.
+- Consultar historial.
+- Actualizar estados.
+- Cerrar legajo.
+
+### Documentación
+
+El legajo podrá contener:
+
+- Novedades.
+- Comprobantes.
+- Fotografías.
+- Notas de crédito.
+- Remitos.
+- Autorizaciones.
+- Facturas.
+- Documentación complementaria.
+
+### Circuito administrativo
+
+El sistema deberá permitir que Control de Stock genere y documente la novedad y posteriormente la eleve para continuar el circuito administrativo.
+
+Los sectores que intervengan podrán incorporar documentación y actualizar el estado de las gestiones, según los permisos que se definan.
+
+Toda incorporación o modificación deberá quedar registrada.
+
+## 11. Módulo Reportes
+
+### Objetivo
+Generar información para el seguimiento y evaluación de la gestión de Control de Stock.
+
+### Reportes requeridos
+
+- Conteos realizados por período.
+- Conteos por depósito.
+- Conteos por contador.
+- Diferencias por artículo.
+- Diferencias por familia.
+- Diferencias por depósito.
+- Faltantes y sobrantes.
+- Roturas detectadas.
+- Recuentos realizados.
+- Legajos abiertos y cerrados.
+- Regularizaciones pendientes.
+- Ajustes ejecutados.
+- Historial de controles.
+
+### Funcionalidades
+
+- Filtros por fecha.
+- Filtros por depósito.
+- Filtros por familia.
+- Filtros por artículo.
+- Exportación a Excel.
+- Exportación a PDF, cuando corresponda.
+
+Los reportes deberán respetar los permisos de cada perfil.
+
+## 12. Módulo Usuarios y Permisos
+
+### Objetivo
+Administrar los usuarios y sus niveles de acceso.
+
+### Funcionalidades
+
+- Crear usuarios autorizados.
+- Asignar perfiles.
+- Modificar permisos.
+- Habilitar o deshabilitar usuarios.
+- Asignar depósitos.
+- Consultar actividad.
+- Registrar cambios de permisos.
+
+### Perfiles iniciales
+
+- AUDITOR.
+- CONTADOR.
+- CONSULTA.
+
+La definición detallada de permisos se documentará en el archivo `04_ROLES_Y_PERMISOS.md`.
+
+## 13. Módulo Configuración
+
+### Objetivo
+Administrar los parámetros generales del sistema.
+
+### Funcionalidades
+
+- Alta y baja lógica de depósitos.
+- Administración de ubicaciones.
+- Configuración de familias.
+- Parámetros de conteo.
+- Estados del circuito.
+- Configuración de importaciones.
+- Parámetros generales de la aplicación.
+
+Las configuraciones críticas deberán estar restringidas al AUDITOR.
+
+## 14. Módulo Bitácora de Auditoría
+
+### Objetivo
+Conservar un historial confiable de las operaciones relevantes realizadas dentro de SICEP V2.
+
+### Eventos a registrar
+
+- Inicio y cierre de sesión.
+- Importaciones.
+- Creación de conteos.
+- Asignaciones.
+- Entregas.
+- Recuentos.
+- Aprobaciones y rechazos.
+- Modificaciones autorizadas.
+- Creación y actualización de legajos.
+- Regularizaciones.
+- Cambios de permisos.
+- Eliminaciones autorizadas.
+
+### Datos mínimos
+
+- Usuario.
+- Fecha y hora.
+- Acción realizada.
+- Registro afectado.
+- Valor anterior, cuando corresponda.
+- Valor nuevo, cuando corresponda.
+- Identificador de la operación.
+
+La bitácora no deberá permitir modificaciones o eliminaciones ordinarias por parte de los usuarios.
+
+## 15. Integración entre módulos
+
+Los módulos deberán compartir información mediante identificadores únicos y relaciones consistentes.
+
+Ejemplo de circuito:
+
+**Inventario ERP → Planificación → Conteo físico → Revisión → Diferencia → Legajo → Regularización → Ajuste ERP → Cierre.**
+
+Cada etapa deberá conservar su propio estado e historial.
+
+## 16. Criterio de desarrollo
+
+Las funcionalidades deberán desarrollarse y probarse por módulos.
+
+No se considerará terminada una funcionalidad hasta comprobar:
+
+- Su funcionamiento operativo.
+- La persistencia de la información.
+- La aplicación de permisos.
+- La trazabilidad.
+- La correcta relación con los demás módulos.
+- La ausencia de efectos no autorizados sobre existencias ERP.
+
+---
+
+**Documento sujeto a revisión y aprobación de la Jefatura de Control de Stock.**
