@@ -1,0 +1,459 @@
+# SICEP V2
+## Documento Maestro del Proyecto
+**MERCOMAT – Jefatura de Control de Stock**
+
+**Versión:** 0.1 – Documento inicial  
+**Fecha:** 10/12/2026  
+**Estado:** En elaboración  
+**Responsable funcional:** Jefatura de Control de Stock  
+**Repositorio previsto:** `SICEP-V2` – GitHub institucional privado
+
+---
+
+# 1. Propósito del proyecto
+
+Desarrollar una nueva versión del Sistema Integral de Control de Existencias y Procesos (SICEP), destinada exclusivamente a la gestión de Control de Stock de MERCOMAT.
+
+SICEP V2 será una herramienta institucional para planificar, ejecutar, supervisar y documentar los controles físicos de existencias, comparar resultados contra el ERP, analizar diferencias, gestionar regularizaciones y mantener trazabilidad integral de las operaciones.
+
+La aplicación se reconstruirá desde cero, utilizando la auditoría técnica de SICEP V1 como antecedente y especificación de los problemas que deben evitarse.
+
+# 2. Decisiones fundacionales aprobadas
+
+1. La aplicación se desarrollará nuevamente desde cero.
+2. Se utilizará una base de datos completamente nueva.
+3. No se migrarán ni importarán datos de SICEP V1, ya que eran datos de prueba.
+4. Se conservará la identidad visual de MERCOMAT y la estética de SICEP V1, introduciendo mejoras de usabilidad.
+5. El repositorio será nuevo, privado e institucional: `SICEP-V2`.
+6. La aplicación será exclusivamente de Control de Stock.
+7. No incluirá ventas, punto de venta ni funcionalidades comerciales.
+8. Se utilizarán los perfiles AUDITOR, CONTADOR y CONSULTA.
+9. La información deberá tener trazabilidad y controles de acceso en el servidor.
+10. Ningún módulo se considerará terminado sin pruebas de funcionamiento y aceptación.
+
+# 3. Objetivos
+
+- Mantener información confiable de existencias ERP y existencias físicas.
+- Establecer un sistema de conteos físicos planificados y trazables.
+- Garantizar la independencia y ceguera del conteo.
+- Identificar y analizar diferencias.
+- Gestionar solicitudes de justificación y documentación.
+- Controlar aprobaciones, rechazos y recuentos.
+- Administrar regularizaciones y verificar su ejecución en ERP.
+- Generar legajos digitales de respaldo.
+- Producir indicadores para la Jefatura y la Dirección.
+- Facilitar la supervisión de los 14 depósitos y sucursales.
+
+# 4. Alcance organizacional
+
+La aplicación debe contemplar los depósitos y sucursales de MERCOMAT.
+
+La configuración inicial deberá permitir administrar las 14 ubicaciones operativas, con posibilidad de modificar, incorporar o desactivar ubicaciones desde el perfil AUDITOR.
+
+La estructura organizativa definitiva y la denominación de cada ubicación se validarán antes de cargar la configuración inicial.
+
+# 5. Perfiles y permisos
+
+## 5.1 AUDITOR
+
+Perfil correspondiente a la Jefatura de Control de Stock.
+
+Tendrá administración integral del sistema:
+
+- Crear, modificar, habilitar y deshabilitar usuarios.
+- Administrar depósitos y asignaciones.
+- Importar y actualizar el maestro ERP.
+- Consultar existencias y movimientos.
+- Planificar y asignar conteos.
+- Consultar todos los resultados.
+- Analizar diferencias.
+- Solicitar explicaciones y documentación.
+- Aprobar, rechazar y solicitar recuentos.
+- Administrar regularizaciones.
+- Gestionar legajos y adjuntos.
+- Consultar bitácoras.
+- Administrar parámetros e indicadores.
+- Reabrir procesos cuando corresponda, dejando registro.
+- Supervisar el funcionamiento integral.
+
+## 5.2 CONTADOR
+
+Perfil correspondiente al personal encargado de realizar los conteos físicos.
+
+Podrá:
+
+- Iniciar sesión con su cuenta institucional autorizada.
+- Consultar sus asignaciones.
+- Descargar las planillas de conteo.
+- Realizar conteos físicos.
+- Registrar cantidades, roturas y observaciones.
+- Adjuntar evidencias cuando corresponda.
+- Cargar y entregar los resultados.
+- Consultar el estado de sus propios conteos.
+
+No podrá:
+
+- Consultar existencias ERP.
+- Consultar costos.
+- Consultar diferencias.
+- Consultar resultados de otros contadores.
+- Modificar el maestro de artículos.
+- Modificar conteos entregados.
+- Aprobar regularizaciones.
+- Acceder a información de depósitos no asignados.
+
+La ceguera deberá mantenerse durante todo el proceso, incluso después de entregar un conteo o cuando se solicite un recuento.
+
+## 5.3 CONSULTA
+
+Perfil de lectura para Dirección y demás usuarios autorizados.
+
+Podrá consultar información expresamente habilitada por el AUDITOR, incluyendo informes, indicadores y resultados.
+
+No podrá modificar información ni ejecutar operaciones.
+
+# 6. Módulos funcionales previstos
+
+## 6.1 Dashboard
+
+Panel central de seguimiento de Control de Stock.
+
+Indicadores previstos:
+
+- Conteos activos.
+- Conteos pendientes de entrega.
+- Conteos entregados pendientes de revisión.
+- Conteos aprobados y rechazados.
+- Diferencias detectadas.
+- Regularizaciones pendientes.
+- Cobertura de depósitos.
+- Actividad por contador.
+- Evolución mensual.
+- Alertas operativas.
+
+## 6.2 Maestro de artículos
+
+Administración centralizada de los artículos importados desde ERP.
+
+Información prevista:
+
+- Código de artículo.
+- Descripción.
+- Alias.
+- Familia.
+- Rubro.
+- Marca.
+- Unidad de medida.
+- Estado del artículo.
+- Existencia ERP por depósito.
+- Fecha y lote de importación.
+
+La importación deberá contemplar validaciones, identificación de duplicados, control de depósitos y conciliación de registros.
+
+No se admitirán truncamientos silenciosos.
+
+## 6.3 Depósitos y ubicaciones
+
+Administración de las ubicaciones operativas.
+
+Cada depósito deberá permitir:
+
+- Identificación y código.
+- Sucursal o sector al que pertenece.
+- Responsable asignado.
+- Artículos asociados.
+- Conteos realizados.
+- Conteos pendientes.
+- Historial de controles.
+- Indicadores de confiabilidad.
+
+## 6.4 Planificación inteligente
+
+Planificación de conteos según criterios de riesgo.
+
+Variables a contemplar:
+
+- Valor económico.
+- Rotación.
+- Historial de diferencias.
+- Criticidad.
+- Frecuencia de control.
+- Familia y rubro.
+- Última fecha de conteo.
+
+El AUDITOR tendrá libertad para modificar criterios y asignar conteos manualmente.
+
+## 6.5 Asignaciones
+
+Permitir asignaciones flexibles por:
+
+- Contador.
+- Depósito.
+- Familia.
+- Rubro.
+- Artículos específicos.
+- Período de ejecución.
+
+Se deberá impedir la duplicación involuntaria de artículos en asignaciones incompatibles.
+
+## 6.6 Conteos físicos
+
+Será uno de los módulos centrales del sistema.
+
+Circuito previsto:
+
+1. El AUDITOR crea la asignación.
+2. El CONTADOR descarga la planilla.
+3. Realiza el conteo físico sin visualizar existencias ERP.
+4. Registra cantidades y observaciones.
+5. Carga el archivo en el sistema.
+6. El sistema valida la información.
+7. El CONTADOR entrega el conteo.
+8. El AUDITOR recibe los resultados para analizarlos.
+
+La planilla deberá permitir registrar existencias físicas y roturas por separado.
+
+La cantidad física total será la suma de las unidades sanas y las unidades identificadas como roturas, manteniendo su clasificación diferenciada.
+
+## 6.7 Análisis de diferencias
+
+Comparación entre existencia ERP y resultado físico.
+
+Clasificaciones previstas:
+
+- Coincidencia.
+- Faltante.
+- Sobrante.
+- Rotura.
+- Diferencia pendiente de justificación.
+
+El sistema deberá permitir analizar por artículo, familia, depósito y período.
+
+## 6.8 Revisión, aprobación y rechazo
+
+El AUDITOR podrá:
+
+- Aprobar resultados.
+- Rechazar artículos observados.
+- Solicitar recuentos.
+- Registrar motivos.
+- Adjuntar documentación.
+- Consultar antecedentes.
+
+El rechazo deberá identificar los artículos que requieren revisión.
+
+El recuento deberá conservar los resultados anteriores y generar una nueva versión. No deberá sobrescribir el historial.
+
+## 6.9 Regularizaciones
+
+La aprobación de un conteo y la ejecución de una regularización serán procesos independientes.
+
+El sistema deberá registrar:
+
+- Artículo.
+- Depósito.
+- Diferencia aprobada.
+- Tipo de regularización.
+- Motivo.
+- Número de operación ERP.
+- Fecha de ejecución.
+- Usuario responsable.
+- Comprobante de respaldo.
+- Estado de ejecución.
+
+Una regularización no podrá considerarse ejecutada únicamente por haber sido aprobada.
+
+## 6.10 Legajos digitales
+
+Cada proceso deberá contar con documentación respaldatoria.
+
+El legajo podrá incluir:
+
+- Planilla original.
+- Resultados entregados.
+- Historial de recuentos.
+- Observaciones.
+- Explicaciones de responsables.
+- Evidencias fotográficas.
+- Comprobantes.
+- Aprobaciones.
+- Regularizaciones.
+- Documentación administrativa.
+
+Los documentos originales deberán conservarse y no podrán reemplazarse silenciosamente.
+
+## 6.11 Indicadores e informes
+
+Generación de informes operativos y ejecutivos.
+
+Indicadores previstos:
+
+- Cobertura de conteos.
+- Cumplimiento de planificación.
+- Diferencias por depósito.
+- Diferencias por familia.
+- Artículos con diferencias recurrentes.
+- Recuentos solicitados.
+- Conteos rechazados.
+- Regularizaciones pendientes.
+- Tiempo de resolución.
+- Evolución de confiabilidad del inventario.
+
+## 6.12 Usuarios y auditoría
+
+Registro de actividad de usuarios.
+
+Las operaciones relevantes deberán conservar:
+
+- Usuario.
+- Fecha y hora.
+- Acción.
+- Registro afectado.
+- Valores anteriores y posteriores cuando corresponda.
+- Motivo.
+- Resultado de la operación.
+
+La bitácora deberá protegerse contra modificaciones ordinarias.
+
+# 7. Requisitos técnicos y de seguridad
+
+La arquitectura deberá contemplar:
+
+- Base de datos PostgreSQL gestionada.
+- Backend con validación de permisos.
+- Autenticación institucional Google, validada en servidor.
+- Autorización por roles y asignaciones.
+- Almacenamiento privado de adjuntos.
+- Respaldos automáticos.
+- Procedimiento probado de restauración.
+- Paginación en servidor y cliente.
+- Procesamiento de Excel por lotes.
+- Validación de archivos y datos.
+- Protección contra concurrencia.
+- Registro de actividad.
+- Pruebas automatizadas.
+- Separación entre desarrollo, pruebas y producción.
+
+La tecnología definitiva y el proveedor de infraestructura deberán aprobarse en el documento de arquitectura técnica.
+
+# 8. Identidad visual
+
+Se utilizará como referencia el PDF de capturas de SICEP V1.
+
+Elementos a conservar:
+
+- Logo MERCOMAT.
+- Color bordó institucional.
+- Fondo blanco y grises claros.
+- Menú lateral vertical.
+- Iconografía sencilla.
+- Tarjetas de indicadores.
+- Tablas limpias y legibles.
+- Formularios claros.
+- Planillas institucionales de conteo.
+
+Mejoras previstas:
+
+- Mayor claridad visual.
+- Navegación más ordenada.
+- Mejor adaptación a resoluciones.
+- Tablas con filtros y paginación.
+- Indicadores más útiles.
+- Estados visuales uniformes.
+- Menor saturación de elementos.
+
+No se deberá modificar la identidad visual sin aprobación del responsable funcional.
+
+# 9. Reglas de integridad del sistema
+
+1. El contador nunca debe visualizar existencias ERP ni diferencias.
+2. Las asignaciones deben identificar inequívocamente el conteo.
+3. Los resultados entregados deben quedar bloqueados.
+4. Los recuentos deben conservar versiones anteriores.
+5. La aprobación no debe modificar automáticamente el ERP.
+6. Las regularizaciones deben tener respaldo y trazabilidad.
+7. Los datos no deben perderse ante reinicios o redeploys.
+8. Las consultas deben mostrar la totalidad de los registros mediante paginación.
+9. Ningún proceso debe permitir operaciones no autorizadas por el servidor.
+10. Toda modificación relevante debe quedar registrada.
+
+# 10. Metodología de desarrollo
+
+El desarrollo se organizará en fases:
+
+**Fase 1 – Especificación funcional**
+- Definir procesos.
+- Definir módulos.
+- Definir campos.
+- Definir reglas.
+- Definir permisos.
+
+**Fase 2 – Diseño visual**
+- Dashboard.
+- Navegación.
+- Pantallas.
+- Formularios.
+- Tablas.
+- Planillas.
+
+**Fase 3 – Arquitectura**
+- Base de datos.
+- Backend.
+- Autenticación.
+- Seguridad.
+- Almacenamiento.
+
+**Fase 4 – Desarrollo**
+- Construcción modular.
+- Integración.
+- Pruebas.
+- Correcciones.
+
+**Fase 5 – Validación**
+- Pruebas de seguridad.
+- Pruebas de volumen.
+- Pruebas de ceguera.
+- Pruebas de persistencia.
+- Ciclo completo de conteo.
+- Aceptación funcional del AUDITOR.
+
+# 11. Gobierno del proyecto
+
+El responsable funcional será la Jefatura de Control de Stock.
+
+Claude actuará como asistente de desarrollo técnico, sujeto a las especificaciones y decisiones aprobadas.
+
+Reglas de trabajo:
+
+- No modificar producción sin autorización.
+- No alterar decisiones aprobadas sin plantear previamente el cambio.
+- No desarrollar funcionalidades fuera del alcance.
+- No introducir módulos comerciales.
+- No utilizar datos reales en pruebas sin autorización.
+- No almacenar credenciales en el repositorio.
+- Trabajar con ramas de desarrollo.
+- Documentar cada modificación relevante.
+- Actualizar el estado del proyecto después de cada entrega.
+
+# 12. Registro de decisiones pendientes
+
+Las siguientes cuestiones requieren definición antes de cerrar las especificaciones:
+
+1. Proveedor definitivo de PostgreSQL e infraestructura.
+2. Dominio institucional autorizado para Google.
+3. Configuración detallada de los 14 depósitos.
+4. Estructura oficial del Excel de importación ERP.
+5. Estructura definitiva de la planilla de conteo.
+6. Política de asignaciones simultáneas.
+7. Flujo de justificaciones de diferencias.
+8. Circuito de aprobación de regularizaciones.
+9. Plazos de conservación de legajos.
+10. Diseño definitivo de indicadores y reportes.
+
+---
+
+**Principio rector de SICEP V2**
+
+SICEP es una herramienta de control, supervisión y trazabilidad. Su finalidad es proporcionar información confiable para que la Jefatura de Control de Stock pueda verificar existencias, identificar diferencias, exigir respaldos y gestionar regularizaciones con independencia, objetividad y evidencia documental.
+
+**La aplicación debe adaptarse al proceso de control; el proceso de control no debe deformarse para adaptarse a las limitaciones de la aplicación.**
