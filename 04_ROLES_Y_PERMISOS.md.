@@ -1,0 +1,309 @@
+# SICEP V2
+## 04 – Roles y Permisos
+
+**MERCOMAT – Jefatura de Control de Stock**
+
+**Versión:** 0.1  
+**Estado:** Especificación funcional inicial  
+**Fecha:** 10/12/2026
+
+---
+
+## 1. Objetivo
+
+Definir los perfiles de usuario, sus facultades y las restricciones de acceso dentro de SICEP V2.
+
+El sistema deberá garantizar que cada usuario acceda únicamente a las funcionalidades y datos correspondientes a sus responsabilidades, manteniendo la integridad de la información y la separación de funciones.
+
+Se establecen tres perfiles iniciales:
+
+- AUDITOR.
+- CONTADOR.
+- CONSULTA.
+
+## 2. Perfil AUDITOR
+
+### 2.1. Identificación
+
+Corresponde al Jefe de Control de Stock y administrador integral del sistema.
+
+Será el perfil con mayor nivel de autorización y tendrá responsabilidad sobre la configuración, supervisión, aprobación y control de las operaciones realizadas en SICEP V2.
+
+### 2.2. Facultades generales
+
+El perfil AUDITOR tendrá acceso integral a todos los módulos y funcionalidades de la aplicación.
+
+Podrá:
+
+- Consultar el Dashboard completo.
+- Importar y administrar el Maestro de Artículos.
+- Importar existencias ERP.
+- Consultar inventarios por depósito.
+- Crear controles y planificar conteos.
+- Asignar y reasignar contadores.
+- Definir depósitos, familias y artículos a controlar.
+- Modificar controles y asignaciones.
+- Consultar todos los resultados físicos.
+- Visualizar existencias ERP y diferencias.
+- Analizar faltantes, sobrantes y roturas.
+- Solicitar explicaciones y documentación.
+- Aprobar o rechazar conteos.
+- Solicitar recuentos.
+- Reabrir controles.
+- Gestionar regularizaciones.
+- Administrar legajos.
+- Consultar y generar reportes.
+- Administrar usuarios y permisos.
+- Configurar depósitos y parámetros.
+- Consultar la bitácora de auditoría.
+
+### 2.3. Administración integral
+
+El AUDITOR tendrá facultades para:
+
+- Crear usuarios.
+- Modificar usuarios.
+- Asignar perfiles.
+- Habilitar y deshabilitar cuentas.
+- Administrar permisos.
+- Asignar depósitos a los contadores.
+- Crear y modificar asignaciones.
+- Eliminar registros de conteos cuando corresponda.
+- Eliminar archivos y comprobantes cuando exista justificación.
+- Reabrir conteos.
+- Modificar asignaciones.
+- Aprobar o rechazar resultados, incluso cuando haya participado en la revisión del caso.
+
+Las operaciones críticas deberán quedar registradas en la bitácora, incluyendo usuario, fecha, hora, acción y motivo cuando corresponda.
+
+### 2.4. Responsabilidad sobre las operaciones
+
+El perfil AUDITOR tendrá autoridad funcional sobre los procesos de Control de Stock.
+
+Sin embargo, el sistema deberá distinguir entre la facultad de aprobar una diferencia y la ejecución material de un ajuste en el ERP.
+
+La autorización de una regularización no implicará una modificación automática de las existencias.
+
+## 3. Perfil CONTADOR
+
+### 3.1. Identificación
+
+Corresponde al personal asignado a la ejecución de conteos físicos.
+
+Su función será verificar físicamente las existencias de los artículos asignados y registrar los resultados en SICEP V2.
+
+### 3.2. Facultades
+
+El CONTADOR podrá:
+
+- Iniciar sesión.
+- Consultar su Dashboard operativo.
+- Visualizar los conteos asignados.
+- Consultar los depósitos autorizados.
+- Descargar planillas de conteo.
+- Registrar cantidades físicas.
+- Registrar cantidades de mercadería sana.
+- Registrar cantidades de mercadería rota.
+- Incorporar observaciones.
+- Cargar archivos de conteo.
+- Corregir errores antes de la entrega, cuando el estado lo permita.
+- Entregar conteos.
+- Consultar el estado de sus tareas.
+- Realizar recuentos cuando sean asignados.
+- Consultar su propio historial de actividades operativas.
+
+### 3.3. Restricciones
+
+El CONTADOR no podrá:
+
+- Visualizar existencias ERP.
+- Visualizar diferencias entre ERP y físico.
+- Consultar costos de artículos.
+- Consultar resultados de otros contadores.
+- Aprobar o rechazar conteos.
+- Modificar el Maestro de Artículos.
+- Importar inventarios ERP.
+- Crear o modificar depósitos.
+- Administrar usuarios.
+- Modificar permisos.
+- Crear regularizaciones.
+- Autorizar ajustes.
+- Modificar legajos ajenos a sus facultades.
+- Consultar información reservada del AUDITOR.
+
+### 3.4. Restricción de visibilidad
+
+El CONTADOR únicamente podrá visualizar los artículos y tareas correspondientes a sus asignaciones autorizadas.
+
+No podrá acceder a existencias ERP ni a información comparativa mediante:
+
+- Pantallas.
+- Archivos Excel.
+- Reportes.
+- Consultas directas al servidor.
+- Direcciones internas de la aplicación.
+- Respuestas de servicios o API.
+
+La ceguera deberá mantenerse durante todo el circuito, incluyendo entregas, rechazos, reaperturas y recuentos.
+
+### 3.5. Modificación de resultados
+
+El CONTADOR podrá modificar sus resultados únicamente cuando el estado del control lo permita y antes de su entrega definitiva.
+
+Una vez entregado el conteo, no podrá alterar el resultado original.
+
+Si se requiere una corrección, deberá intervenir el AUDITOR mediante la reapertura o asignación de un nuevo recuento, conservando el historial anterior.
+
+## 4. Perfil CONSULTA
+
+### 4.1. Identificación
+
+Corresponde a usuarios autorizados de Dirección, Gerencia u otras áreas que necesiten consultar información de Control de Stock.
+
+Este perfil tendrá carácter exclusivamente informativo.
+
+### 4.2. Facultades
+
+El usuario CONSULTA podrá:
+
+- Acceder al Dashboard habilitado.
+- Consultar indicadores autorizados.
+- Consultar reportes habilitados.
+- Visualizar estados de conteos.
+- Consultar resultados aprobados cuando tenga autorización.
+- Consultar legajos habilitados.
+- Visualizar información histórica autorizada.
+
+### 4.3. Restricciones
+
+El perfil CONSULTA no podrá:
+
+- Crear controles.
+- Asignar contadores.
+- Ejecutar conteos.
+- Modificar resultados.
+- Aprobar o rechazar conteos.
+- Autorizar regularizaciones.
+- Modificar inventarios.
+- Importar archivos.
+- Modificar legajos.
+- Administrar usuarios.
+- Cambiar configuraciones.
+- Eliminar información.
+- Modificar la bitácora.
+
+Su acceso será exclusivamente de lectura.
+
+### 4.4. Acceso a información
+
+El AUDITOR deberá poder definir qué información estará disponible para cada usuario CONSULTA, evitando que información sensible o reservada quede expuesta sin autorización.
+
+## 5. Matriz general de permisos
+
+| Funcionalidad | AUDITOR | CONTADOR | CONSULTA |
+|---|---|---|---|
+| Dashboard | Integral | Operativo propio | Autorizado |
+| Maestro de artículos | Administrar | Consulta limitada | Según autorización |
+| Existencias ERP | Sí | No | Según autorización |
+| Crear conteos | Sí | No | No |
+| Asignar conteos | Sí | No | No |
+| Ejecutar conteos | Supervisar | Sí | No |
+| Ver diferencias | Sí | No | Según autorización |
+| Aprobar conteos | Sí | No | No |
+| Rechazar conteos | Sí | No | No |
+| Solicitar recuentos | Sí | No | No |
+| Regularizaciones | Administrar | No | Consulta autorizada |
+| Legajos | Administrar | No | Consulta autorizada |
+| Reportes | Integral | Propios autorizados | Autorizados |
+| Usuarios y permisos | Sí | No | No |
+| Configuración | Sí | No | No |
+| Bitácora | Integral | Sin acceso | Sin acceso |
+
+## 6. Seguridad y validación de permisos
+
+Los permisos deberán validarse en el backend en cada operación.
+
+No será suficiente ocultar botones o secciones de la interfaz.
+
+El servidor deberá comprobar:
+
+- Identidad del usuario.
+- Estado de la cuenta.
+- Perfil asignado.
+- Depósitos autorizados.
+- Asignaciones vigentes.
+- Permisos específicos de la operación.
+- Estado del registro sobre el cual se intenta operar.
+
+Todo intento de acceso no autorizado deberá ser rechazado.
+
+Cuando corresponda, el intento deberá quedar registrado en la bitácora.
+
+## 7. Administración de usuarios
+
+El perfil AUDITOR será responsable de la administración de usuarios.
+
+Cada usuario deberá contar con:
+
+- Identificador único.
+- Nombre y apellido.
+- Correo institucional.
+- Perfil.
+- Estado de cuenta.
+- Depósitos autorizados, cuando corresponda.
+- Fecha de alta.
+- Historial de modificaciones.
+
+La autenticación deberá realizarse mediante cuentas institucionales autorizadas.
+
+La baja de un usuario deberá ser lógica, conservando el historial de las operaciones que realizó.
+
+## 8. Asignación flexible de depósitos y tareas
+
+El AUDITOR podrá asignar libremente tareas y depósitos a los CONTADORES.
+
+El sistema no deberá imponer una distribución fija por empleado.
+
+La asignación podrá realizarse por:
+
+- Depósito.
+- Familia.
+- Artículo.
+- Grupo de artículos.
+- Control específico.
+- Recuento.
+
+Un mismo contador podrá tener asignaciones en distintos depósitos, y un depósito podrá ser controlado por distintos contadores en diferentes jornadas.
+
+La visibilidad del CONTADOR deberá limitarse estrictamente a sus asignaciones vigentes.
+
+## 9. Protección de la información
+
+Los datos sensibles deberán permanecer protegidos independientemente del perfil que intente acceder.
+
+La aplicación deberá garantizar que:
+
+- Los CONTADORES no puedan obtener existencias ERP mediante consultas directas.
+- Los usuarios CONSULTA no puedan ejecutar operaciones de modificación.
+- Las restricciones se apliquen tanto en interfaz como en servidor.
+- Los cambios de permisos queden registrados.
+- Las operaciones críticas conserven trazabilidad.
+- Las bajas de usuarios no eliminen registros históricos.
+
+## 10. Criterios de aceptación
+
+La administración de perfiles será considerada correctamente implementada cuando se compruebe que:
+
+1. El AUDITOR puede administrar integralmente el sistema.
+2. El CONTADOR puede ejecutar únicamente los conteos asignados.
+3. El CONTADOR nunca puede visualizar existencias ERP ni diferencias.
+4. El CONTADOR no puede aprobar ni modificar entregas definitivas.
+5. El CONSULTA puede visualizar únicamente información autorizada.
+6. El CONSULTA no puede modificar registros.
+7. Los permisos se validan en el backend.
+8. Las operaciones críticas quedan registradas.
+9. Los cambios de perfil y permisos conservan historial.
+
+---
+
+**Documento sujeto a revisión y aprobación de la Jefatura de Control de Stock.**
